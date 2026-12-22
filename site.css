@@ -61,6 +61,8 @@ button { font-family: var(--body); }
 .welcome-label::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #1f9a9e; box-shadow: 0 0 0 3px #1f9a9e12; }
 .home .welcome-copy h1 { font-size: clamp(2.8rem, 4.55vw, 4rem); font-weight: 700; line-height: 1.06; letter-spacing: -.04em; color: #11263f; margin: 20px 0 20px; }
 .welcome-copy .lead { font-size: 16px; line-height: 1.75; margin-bottom: 20px; }
+.welcome-copy .lead a { color: var(--accent); font-weight: 600; text-decoration-color: #9fcbd1; text-underline-offset: .2em; }
+.welcome-copy .lead a:hover { text-decoration-color: currentColor; }
 .welcome-copy .professional-line { font-size: 12px; line-height: 1.9; font-weight: 500; margin-bottom: 0; }
 .welcome-copy .professional-line span { padding: 0 6px; }
 .welcome-actions { gap: 12px; margin-top: 23px; }
@@ -148,9 +150,21 @@ button { font-family: var(--body); }
 .btn:hover { background: #f2f8f9; border-color: var(--accent); }
 .btn.primary { background: var(--ink); color: var(--white); border-color: var(--ink); box-shadow: 0 5px 15px #1736530d; }
 .btn.primary:hover { background: #204a65; border-color: #204a65; }
-.experience-page .cards, .certification-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.experience-page .cards, .formation-cards, .certification-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .experience-org { font-weight: 600; color: #31566c; }
 .skills-earned { font-size: 14px !important; margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--line); }
+
+/* Formation et stage mis en avant. */
+#formation, .featured-entry { scroll-margin-top: 98px; }
+.featured-entry { grid-column: 1 / -1; background: linear-gradient(110deg, #edf7f8, #fff); border-color: #c6e0e5; }
+.featured-entry .card-content { display: grid; grid-template-columns: 1fr 1.18fr; gap: 30px; }
+.featured-entry .card-content > div + div { border-left: 1px solid #c6e0e5; padding-left: 30px; }
+.featured-entry h3 { font-size: clamp(1.35rem, 2.15vw, 1.6rem); text-wrap: balance; }
+.featured-entry p { margin-bottom: 10px; }
+.featured-entry p:last-child, .featured-entry .project-details, .featured-entry .mission-list { margin-bottom: 0; }
+.featured-entry .project-details { margin-top: 0; }
+.featured-entry .project-details summary { padding: 3px 0; }
+.featured-entry .mission-list { margin-top: 10px; }
 
 /* Projets regroupés par compétences. */
 .portfolio-toolbar { display: flex; flex-direction: column; gap: 15px; margin-bottom: 32px; }
@@ -218,6 +232,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .route-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .professional-line { font-size: 13px; }
 }
+@media (max-width: 720px) {
+  .featured-entry .card-content { grid-template-columns: 1fr; gap: 16px; }
+  .featured-entry .card-content > div + div { border-left: 0; padding-left: 0; border-top: 1px solid #c6e0e5; padding-top: 16px; }
+}
 @media (max-width: 650px) {
   .project-grid { grid-template-columns: 1fr; }
   .filter-chip { font-size: 12px; padding: 9px 12px; }
@@ -252,7 +270,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .route-card-title { gap: 7px; }
   .route-icon { width: 24px; height: 24px; }
   .route-card p { font-size: 12px; }
-  .cards, .experience-page .cards, .certification-cards { grid-template-columns: 1fr; }
+  .cards, .experience-page .cards, .formation-cards, .certification-cards { grid-template-columns: 1fr; }
   .project { grid-template-columns: 1fr; gap: 10px; }
   .project img { height: 190px; }
   .hero { padding: 25px 22px; border-radius: 16px; }
@@ -271,11 +289,3 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   html { scroll-behavior: auto; }
   .head nav a, .btn, .filter-chip, .route-card { transition: none; }
 }
-
-/* Vidéo de présentation sur toute la largeur de l'accueil */
-.home-video-section { padding-top: 26px; padding-bottom: 38px; }
-.home-video-heading { margin-bottom: 18px; }
-.home-video-heading .eyebrow { display: block; margin-bottom: 8px; }
-.home-video-heading h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.25rem); }
-.home-video-player { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; background: #101d32; box-shadow: 0 24px 60px rgba(16, 29, 50, .16); }
-@media (max-width: 640px) { .home-video-section { padding-top: 16px; padding-bottom: 28px; } .home-video-player { border-radius: 12px; } }
