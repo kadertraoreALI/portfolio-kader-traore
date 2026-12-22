@@ -91,7 +91,6 @@ button { font-family: var(--body); }
 .home-values-wrap { background: #fff; border-top: 1px solid #eef4f7; border-bottom: 1px solid #e7eff4; box-shadow: 0 6px 20px #17365303; }
 .home-values { list-style: none; padding: 21px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .home-values li { display: flex; align-items: center; gap: 11px; min-width: 0; }
-.home-values li + li { border-left: 1px solid #e3edf2; padding-left: 18px; }
 .value-icon { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; background: #eaf5f7; color: var(--accent); border-radius: 50%; }
 .value-icon svg { width: 22px; height: 22px; }
 .home-values strong { display: block; font-size: 12px; font-weight: 600; line-height: 1.4; }
@@ -122,7 +121,7 @@ button { font-family: var(--body); }
 .hero h2 { font-size: clamp(2rem, 3.8vw, 3.3rem); font-weight: 650; margin: 17px 0; }
 .hero p { max-width: 560px; }
 .portrait { width: 100%; height: 330px; object-fit: cover; object-position: center 70%; border-radius: 15px; border: 3px solid var(--white); box-shadow: 0 8px 24px #1736530a; }
-.presentation-copy { max-width: 900px; border-left: 2px solid #9b644450; padding-left: 25px; }
+.presentation-copy { max-width: 900px; }
 .presentation-copy p { font-size: 17px; line-height: 1.85; }
 .presentation-copy p:last-child { margin-bottom: 0; }
 .panel { padding: 32px; }
@@ -152,13 +151,13 @@ button { font-family: var(--body); }
 .btn.primary:hover { background: #204a65; border-color: #204a65; }
 .experience-page .cards, .formation-cards, .certification-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .experience-org { font-weight: 600; color: #31566c; }
-.skills-earned { font-size: 14px !important; margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--line); }
+.skills-earned { font-size: 14px !important; margin-top: 18px; }
 
 /* Formation et stage mis en avant. */
 #formation, .featured-entry { scroll-margin-top: 98px; }
 .featured-entry { grid-column: 1 / -1; background: linear-gradient(110deg, #edf7f8, #fff); border-color: #c6e0e5; }
 .featured-entry .card-content { display: grid; grid-template-columns: 1fr 1.18fr; gap: 30px; }
-.featured-entry .card-content > div + div { border-left: 1px solid #c6e0e5; padding-left: 30px; }
+.featured-entry time { display: inline-block; }
 .featured-entry h3 { font-size: clamp(1.35rem, 2.15vw, 1.6rem); text-wrap: balance; }
 .featured-entry p { margin-bottom: 10px; }
 .featured-entry p:last-child, .featured-entry .project-details, .featured-entry .mission-list { margin-bottom: 0; }
@@ -175,7 +174,7 @@ button { font-family: var(--body); }
 .filter-chip:hover { border-color: var(--accent); background: #eef7f8; }
 .filter-chip.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .competence-group { margin: 38px 0 55px; scroll-margin-top: 110px; }
-.group-heading { border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 22px; }
+.group-heading { margin-bottom: 22px; }
 .group-heading h2 { font-size: clamp(1.5rem, 2.5vw, 2.05rem); margin: 0 0 9px; }
 .group-heading p { margin: 0; font-size: 15px; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
@@ -227,14 +226,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .insight-card { top: 48px; }
   .impact-note { right: 2px; bottom: 8px; }
   .home-values { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .home-values li + li { border-left: 0; padding-left: 0; }
   .explore-heading { grid-template-columns: 1fr; gap: 15px; }
   .route-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .professional-line { font-size: 13px; }
 }
 @media (max-width: 720px) {
   .featured-entry .card-content { grid-template-columns: 1fr; gap: 16px; }
-  .featured-entry .card-content > div + div { border-left: 0; padding-left: 0; border-top: 1px solid #c6e0e5; padding-top: 16px; }
 }
 @media (max-width: 650px) {
   .project-grid { grid-template-columns: 1fr; }
@@ -279,7 +276,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .section { padding-bottom: 44px; }
   .section-title { align-items: start; flex-direction: column; gap: 14px; }
   .professional-line span { padding: 0 4px; }
-  .presentation-copy { padding-left: 18px; }
   .presentation-copy p { font-size: 16px; }
   .card-content, .project-card-body, .panel { padding: 23px; }
   .project-gallery { grid-template-columns: 1fr; }
